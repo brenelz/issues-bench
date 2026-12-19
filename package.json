@@ -1,0 +1,15 @@
+{
+  "name": "issues-bench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "snapshot": "node api/snapshot.mjs",
+    "api": "node api/server.mjs",
+    "dev:next": "pnpm --filter @issues/next dev",
+    "dev:solid-sc": "pnpm --filter @issues/solid-sc dev",
+    "dev:spa": "pnpm --filter @issues/solid-spa dev",
+    "build": "node bench/build.mjs",
+    "serve": "PORT_BASE=4100 node bench/serve.mjs --lan",
+    "bench": "node bench/run.mjs"
+  }
+}

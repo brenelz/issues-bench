@@ -1,0 +1,22 @@
+{
+  "name": "@issues/next",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 4101",
+    "build": "next build",
+    "start": "next start -p 4101",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@issues/shared": "workspace:*",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

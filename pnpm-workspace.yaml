@@ -1,0 +1,9 @@
+packages:
+  - api
+  - shared
+  - bench
+  - apps/*
+allowBuilds:
+  sharp: false
+  esbuild: true
+enableGlobalVirtualStore: false
