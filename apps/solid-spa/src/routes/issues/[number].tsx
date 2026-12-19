@@ -3,6 +3,7 @@ import type { RouteProps } from '@solidjs/router';
 import { defineFileRoute } from '@solidjs/router/fs';
 import { day, plural } from '@issues/shared/format';
 import { getComments, getIssue } from '../../queries';
+import { CommentsSkeleton } from '../../Skeleton';
 
 export const route = defineFileRoute('/issues/:number', {
   matchFilters: { number: /^[1-9]\d{0,8}$/ },
@@ -29,7 +30,7 @@ export default function Issue(props: RouteProps<typeof route>) {
           </article>
         )}
       </Show>
-      <Loading fallback={<p class="meta">Loading comments…</p>}>
+      <Loading fallback={<CommentsSkeleton />}>
         <Comments number={props.params.number} />
       </Loading>
     </>

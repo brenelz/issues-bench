@@ -52,7 +52,7 @@ try {
   }
   const each = (fn) => Promise.all(NAMES.map((n) => fn(pages[n])));
   await each((p) => p.goto(new URL('/', p.url()).href));
-  await each((p) => p.waitForSelector('.issues li'));
+  await each((p) => p.waitForSelector('.issues .title'));
   await each((p) => p.evaluate(() => (window.__same = true)));
   if (process.env.SHOTS) await Promise.all(NAMES.map((n) => pages[n].screenshot({ path: `${process.env.SHOTS}/${n}.png` })));
   await each((p) => p.locator('.search').pressSequentially('memo store', { delay: 110 }));

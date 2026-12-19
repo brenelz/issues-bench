@@ -7,6 +7,7 @@ import IssueList from '../IssueList';
 import LabelList from '../LabelList';
 import { getIssues, getLabels } from '../queries';
 import SearchBox from '../SearchBox';
+import { IssueListSkeleton, LabelListSkeleton } from '../Skeleton';
 
 export const route = defineFileRoute('/', {
   preload: ({ location }) => {
@@ -24,13 +25,13 @@ export default function Home() {
       <p class="meta">A snapshot of solidjs/solid</p>
       <div class="columns">
         <aside>
-          <Boundary loading="Loading labels…">
+          <Boundary loading={<LabelListSkeleton />}>
             <LabelList filter={filter()} />
           </Boundary>
         </aside>
         <section>
           <SearchBox />
-          <Boundary loading="Loading issues…">
+          <Boundary loading={<IssueListSkeleton />}>
             <IssueList filter={filter()} />
           </Boundary>
         </section>

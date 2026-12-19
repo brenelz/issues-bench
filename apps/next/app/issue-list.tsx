@@ -1,14 +1,16 @@
 import { cacheLife } from 'next/cache';
 import Link from 'next/link';
 import { getIssues } from '@issues/shared/data';
+import { pause } from '@issues/shared/delay';
 import { filterHref, type Filter } from '@issues/shared/filter';
 import { day, plural } from '@issues/shared/format';
 
 const STATES = ['all', 'open', 'closed'] as const;
 
-export async function IssueList({ filter }: { filter: Filter }) {
+export async function IssueList({ filter, slow }: { filter: Filter; slow: boolean }) {
   'use cache';
   cacheLife('issues');
+  await pause(slow);
   const { counts, issues, pages } = await getIssues(filter);
   return (
     <>

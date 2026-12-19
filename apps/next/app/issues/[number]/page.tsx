@@ -2,20 +2,23 @@ import { cacheLife } from 'next/cache';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { getComments, getIssue } from '@issues/shared/data';
+import { pause } from '@issues/shared/delay';
 import { parseIssueNumber } from '@issues/shared/filter';
 import { day, plural } from '@issues/shared/format';
+import { CommentsSkeleton, IssueSkeleton } from '../../skeleton';
+import { slowApi } from '../../slow';
 
 export default function IssuePage({ params }: { params: Promise<{ number: string }> }) {
   return (
-    <Suspense fallback={<p className="meta">Loading…</p>}>
-      {params.then((params) => {
+    <Suspense fallback={<IssueSkeleton />}>
+      {Promise.all([params, slowApi()]).then(([params, slow]) => {
         const number = parseIssueNumber(params.number);
         if (number === null) notFound();
         return (
           <>
-            <IssueBody number={number} />
-            <Suspense fallback={<p className="meta">Loading comments…</p>}>
-              <Comments number={number} />
+            <IssueBody number={number} slow={slow} />
+            <Suspense fallback={<CommentsSkeleton />}>
+              <Comments number={number} slow={slow} />
             </Suspense>
           </>
         );
@@ -24,9 +27,10 @@ export default function IssuePage({ params }: { params: Promise<{ number: string
   );
 }
 
-async function IssueBody({ number }: { number: number }) {
+async function IssueBody({ number, slow }: { number: number; slow: boolean }) {
   'use cache';
   cacheLife('issues');
+  await pause(slow);
   const issue = await getIssue(number);
   if (!issue) return <h1>No such issue</h1>;
   return (
@@ -42,7 +46,8 @@ async function IssueBody({ number }: { number: number }) {
   );
 }
 
-async function Comments({ number }: { number: number }) {
+async function Comments({ number, slow }: { number: number; slow: boolean }) {
+  await pause(slow);
   const comments = await getComments(number);
   return (
     <section>

@@ -1,11 +1,13 @@
 import { cacheLife } from 'next/cache';
 import Link from 'next/link';
 import { getLabels } from '@issues/shared/data';
+import { pause } from '@issues/shared/delay';
 import { filterHref, type Filter } from '@issues/shared/filter';
 
-export async function LabelList({ filter }: { filter: Filter }) {
+export async function LabelList({ filter, slow }: { filter: Filter; slow: boolean }) {
   'use cache';
   cacheLife('issues');
+  await pause(slow);
   const labels = await getLabels();
   return (
     <ul className="labels">

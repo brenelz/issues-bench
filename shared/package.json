@@ -7,6 +7,7 @@
     "./filter": "./filter.ts",
     "./format": "./format.ts",
     "./data": "./data.ts",
+    "./delay": "./delay.ts",
     "./cache": "./cache.ts",
     "./styles.css": "./styles.css"
   },

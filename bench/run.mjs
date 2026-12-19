@@ -33,7 +33,7 @@ function request(name, path, markers = {}) {
       br.on('data', (c) => {
         out.ttfb ??= performance.now() - start;
         html += c;
-        for (const k in markers) if (!out[k] && html.includes(markers[k])) out[k] = performance.now() - start;
+        for (const k in markers) if (!out[k] && markers[k].test(html)) out[k] = performance.now() - start;
       });
       br.on('end', () => {
         for (const k in markers) if (!out[k]) return reject(new Error(`${name} ${path} has no ${markers[k]}`));
@@ -59,8 +59,8 @@ async function responses() {
     for (let i = 0; i < 200; i++) await request(name, '/?per=50&page=10');
   }
   const pages = {
-    list: { path: (i) => `/?page=${i + 1}`, marks: { content: 'class="issues"' }, count: 20 },
-    issue: { path: (i) => `/issues/${numbers[i]}`, marks: { content: '<article', comments: 'class="comments"' }, count: 40 },
+    list: { path: (i) => `/?page=${i + 1}`, marks: { content: /class="title"/ }, count: 20 },
+    issue: { path: (i) => `/issues/${numbers[i]}`, marks: { content: /View on GitHub/, comments: /class="section">(<!--.*?-->)?\d/ }, count: 40 },
   };
   const out = {};
   for (const [page, { path, marks, count }] of Object.entries(pages))
@@ -119,7 +119,9 @@ async function open(browser, name, { throttle }) {
   return { context, page, cdp, requests, tally };
 }
 
-const READY = { '/': '.issues li', '/issues/5280': '.comments li' };
+// Skeletons reuse the real markup, so these match only loaded content.
+const COMMENT = '.comments .meta:not(:has(*))';
+const READY = { '/': '.issues .title', '/issues/5280': COMMENT };
 
 async function loads(browser, throttle, rounds) {
   const out = {};
@@ -158,7 +160,7 @@ async function loads(browser, throttle, rounds) {
 async function navigations(browser, throttle, rounds) {
   const issue = await fetch(`${API}/issues?per=25`).then((r) => r.json()).then((d) => d.issues.find((i) => i.commentCount > 0));
   const cases = {
-    'list to issue': { click: `.issues a[href="/issues/${issue.number}"]`, marks: { content: 'article h1', comments: '.comments li' } },
+    'list to issue': { click: `.issues a[href="/issues/${issue.number}"]`, marks: { content: 'article .meta a', comments: COMMENT } },
     'filter to open': { click: '.tabs a[href="/?state=open"]', marks: { content: '.tabs a.on[href="/?state=open"]' } },
   };
   const out = {};

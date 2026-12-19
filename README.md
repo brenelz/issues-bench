@@ -48,6 +48,7 @@ node bench/parity.mjs
 
 ## What differs
 
+- **The "Slow API" switch in the header** adds 2 seconds to every data fetch. It is stored in a cookie, so it only affects the visitor who turned it on. Next still skips the wait for anything already in its cache.
 - **Server caching is off in both Solid apps**, so they call the API on every page render. To turn it back on, wrap the functions in each `src/server-cache.ts` with `cached()` from `shared/cache.ts`. `bench/results/` was measured with it on, and with API delays of 200 ms for comments and 50 ms for everything else.
 - **Next's caching:** the issue list, labels and issue body are cached for 5 minutes and served stale for up to an hour. Comments are never cached. Next uses `use cache`.
 - `use cache` stores rendered output. `cached()` stores data, so Solid renders the markup again on every request even with it on.

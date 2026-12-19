@@ -5,6 +5,7 @@ import { parseIssueNumber } from '@issues/shared/filter';
 import { day, plural } from '@issues/shared/format';
 import type { Comment } from '@issues/shared/data';
 import { getComments, getIssue } from '../../server-cache';
+import { CommentsSkeleton } from '../../Skeleton';
 
 export const route = defineFileRoute('/issues/:number', {
   matchFilters: { number: /^[1-9]\d{0,8}$/ },
@@ -32,7 +33,7 @@ export default async function Issue({ params }: ServerRouteArgs<typeof route>) {
           </article>
         )}
       </Show>
-      <Loading fallback={<p class="meta">Loading comments…</p>}>
+      <Loading fallback={<CommentsSkeleton />}>
         <Comments source={comments} />
       </Loading>
     </>

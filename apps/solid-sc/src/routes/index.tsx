@@ -6,6 +6,7 @@ import Boundary from '../Boundary';
 import { issueList } from '../issue-list';
 import { labelList } from '../label-list';
 import SearchBox from '../SearchBox';
+import { IssueListSkeleton, LabelListSkeleton } from '../Skeleton';
 
 export const route = defineFileRoute('/', {
   preload: ({ location }) => {
@@ -17,21 +18,21 @@ export const route = defineFileRoute('/', {
 
 export default function Home() {
   const [search] = useSearchParams();
-  const Labels = dynamicComponent(() => labelList(parseFilter(search)), { deferStream: true });
-  const Issues = dynamicComponent(() => issueList(parseFilter(search)), { deferStream: true });
+  const Labels = dynamicComponent(() => labelList(parseFilter(search)));
+  const Issues = dynamicComponent(() => issueList(parseFilter(search)));
   return (
     <>
       <h1>Issues</h1>
       <p class="meta">A snapshot of solidjs/solid</p>
       <div class="columns">
         <aside>
-          <Boundary loading="Loading labels…">
+          <Boundary loading={<LabelListSkeleton />}>
             <Labels />
           </Boundary>
         </aside>
         <section>
           <SearchBox />
-          <Boundary loading="Loading issues…">
+          <Boundary loading={<IssueListSkeleton />}>
             <Issues />
           </Boundary>
         </section>

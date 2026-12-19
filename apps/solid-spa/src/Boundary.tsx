@@ -2,7 +2,7 @@ import { Errored, Loading } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { revalidate } from '@solidjs/router';
 
-export default function Boundary(props: { loading: string; children: JSX.Element }) {
+export default function Boundary(props: { loading: JSX.Element; children: JSX.Element }) {
   return (
     <Errored
       fallback={(_, reset) => (
@@ -20,7 +20,7 @@ export default function Boundary(props: { loading: string; children: JSX.Element
         </div>
       )}
     >
-      <Loading fallback={<p class="meta">{props.loading}</p>}>{props.children}</Loading>
+      <Loading fallback={props.loading}>{props.children}</Loading>
     </Errored>
   );
 }
