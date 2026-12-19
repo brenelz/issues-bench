@@ -7,7 +7,7 @@ One GitHub issues browser built three times: Next.js with Cache Components, Soli
 - Next: https://issues-bench-next.vercel.app
 - Solid server components: https://issues-bench-solid-sc.vercel.app
 
-Both read from a deployed copy of `api/`, with the same delays. The Solid SPA isn't deployed.
+Both read from a deployed copy of `api/`. The Solid SPA isn't deployed.
 
 ## Run it
 
@@ -34,7 +34,7 @@ node bench/parity.mjs
 
 | Path | Contents |
 | --- | --- |
-| `api/` | A snapshot of 500 solidjs/solid issues and a small server that adds a fixed delay: 200 ms for comments, 50 ms for everything else |
+| `api/` | A snapshot of 500 solidjs/solid issues and a small server. `API_SLOW_MS` adds a delay to comments and `API_FAST_MS` to everything else; both default to 0 |
 | `shared/` | Data access, markdown rendering, URL filters, CSS and an in-memory cache for Solid, currently unused |
 | `apps/next` | Next 16.5.3, React 19.3.1, `cacheComponents` and `partialPrefetching` on |
 | `apps/solid-sc` | Solid 2.0.5, router 2.0.1, vite-plugin 3.0.1, file routes with `serverFunctions.components` and `serverComponents` on |
@@ -48,10 +48,10 @@ node bench/parity.mjs
 
 ## What differs
 
-- **Server caching is off in both Solid apps**, so they call the API on every page render. To turn it back on, wrap the functions in each `src/server-cache.ts` with `cached()` from `shared/cache.ts`. `bench/results/` was measured with it on.
+- **Server caching is off in both Solid apps**, so they call the API on every page render. To turn it back on, wrap the functions in each `src/server-cache.ts` with `cached()` from `shared/cache.ts`. `bench/results/` was measured with it on, and with API delays of 200 ms for comments and 50 ms for everything else.
 - **Next's caching:** the issue list, labels and issue body are cached for 5 minutes and served stale for up to an hour. Comments are never cached. Next uses `use cache`.
 - `use cache` stores rendered output. `cached()` stores data, so Solid renders the markup again on every request even with it on.
 - Next prerenders the page shell at build time. Solid renders it on every request.
 - Prefetching uses each framework's normal setup. Next fetches route shells for links in view; Solid's `intentPreload` fetches a page when its link is hovered or focused. The benchmark clicks without pausing on the link, so Solid gets almost no head start.
-- On the issue page, every request waits 200 ms for comments, so requests per second mostly reflects that wait. Compare server CPU per request instead.
+- In the saved results, every issue page waits 200 ms for comments, so requests per second mostly reflects that wait. Compare server CPU per request instead.
 - `bench/build.mjs` fails if server code reaches a client bundle. Solid's `server-only` marker can't be used here: the production build rejects it even when only inline `"use server"` functions import the module.

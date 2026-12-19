@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 
 const { repo, takenAt, issues } = JSON.parse(readFileSync(new URL('snapshot.json', import.meta.url)));
 const PORT = Number(process.env.API_PORT ?? 4100);
-const FAST = Number(process.env.API_FAST_MS ?? 50);
-const SLOW = Number(process.env.API_SLOW_MS ?? 200);
+const FAST = Number(process.env.API_FAST_MS ?? 0);
+const SLOW = Number(process.env.API_SLOW_MS ?? 0);
 
 const byNumber = new Map(issues.map((i) => [i.number, i]));
 const summary = ({ body, comments, url, closedAt, ...rest }) => rest;
@@ -64,7 +64,9 @@ export default function handler(req, res) {
     return send(null);
   }
   hits[match[0]]++;
-  setTimeout(send, match[1], match[2]);
+  const [, delay, body] = match;
+  if (delay) setTimeout(send, delay, body);
+  else send(body);
 }
 
 if (import.meta.main)
