@@ -2,6 +2,13 @@
 
 One GitHub issues browser built three times: Next.js with Cache Components, Solid with server components, and a Solid SPA that is server-rendered and hydrated. All three render the same markup from the same data, so their bundle size and response times can be compared.
 
+## Live sites
+
+- Next: https://issues-bench-next.vercel.app
+- Solid server components: https://issues-bench-solid-sc.vercel.app
+
+Both read from a deployed copy of `api/`, with the same delays. The Solid SPA isn't deployed.
+
 ## Run it
 
 Needs Node 24, pnpm 12 and a Playwright Chromium headless shell. Set `CHROME_PATH` if the shell isn't in Playwright's macOS cache.
@@ -18,6 +25,10 @@ node bench/parity.mjs
 - `pnpm bench` writes `bench/results/latest.json` and `latest.md`. It uses ports 4700 to 4713, so it can run beside `pnpm serve`, but use of those servers adds noise. `ROUNDS=3` gives a quick run; the default is 15. `ONLY=navigate,navigateSlow` reruns just those stages and keeps the other results.
 - `bench/parity.mjs` compares the rendered pages element by element across ten URLs and five interactions, then checks that each app recovers from a failed request. Run it after any change to either app.
 - `pnpm snapshot` refreshes the data with `gh`.
+
+## Deploy to Vercel
+
+`pnpm build:vercel` packages `api/` and `apps/solid-sc` into `.vercel/output` folders. Run `vercel deploy --prebuilt --prod` in each. Vercel builds Next itself: deploy from the repo root to a project whose root directory is `apps/next`. Both sites need `API_URL` set to the deployed API.
 
 ## Layout
 

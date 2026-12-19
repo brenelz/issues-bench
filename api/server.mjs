@@ -47,7 +47,7 @@ function route(url) {
   return ['issue', FAST, rest];
 }
 
-createServer((req, res) => {
+export default function handler(req, res) {
   const url = new URL(req.url, 'http://api');
   const send = (body) => {
     res.setHeader('content-type', 'application/json');
@@ -65,4 +65,7 @@ createServer((req, res) => {
   }
   hits[match[0]]++;
   setTimeout(send, match[1], match[2]);
-}).listen(PORT, '127.0.0.1', () => console.log(`api on http://127.0.0.1:${PORT}`));
+}
+
+if (import.meta.main)
+  createServer(handler).listen(PORT, '127.0.0.1', () => console.log(`api on http://127.0.0.1:${PORT}`));

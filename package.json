@@ -10,6 +10,10 @@
     "dev:spa": "pnpm --filter @issues/solid-spa dev",
     "build": "node bench/build.mjs",
     "serve": "PORT_BASE=4100 node bench/serve.mjs --lan",
-    "bench": "node bench/run.mjs"
+    "bench": "node bench/run.mjs",
+    "build:vercel": "node deploy/vercel.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
   }
 }
