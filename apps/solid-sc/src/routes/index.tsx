@@ -17,8 +17,8 @@ export const route = defineFileRoute('/', {
 
 export default function Home() {
   const [search] = useSearchParams();
-  const Labels = dynamicComponent(() => labelList(parseFilter(search)));
-  const Issues = dynamicComponent(() => issueList(parseFilter(search)));
+  const Labels = dynamicComponent(() => labelList(parseFilter(search)), { deferStream: true });
+  const Issues = dynamicComponent(() => issueList(parseFilter(search)), { deferStream: true });
   return (
     <>
       <h1>Issues</h1>
