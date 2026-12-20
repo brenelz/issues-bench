@@ -91,10 +91,10 @@ h2.section { margin: 44px 0 12px; font-size: 18px; letter-spacing: -0.01em; }
 .issues li:has(.title[data-pending]) { background: var(--raised); transition: background 0.15s 0.15s; }
 .issues li:has(.title[data-pending]) .title { color: var(--accent); text-decoration: none; transition: color 0.15s 0.15s; }
 .issues li:has(.title[data-pending]) .state::before { animation: spin 0.7s 0.15s linear infinite; }
-section:has(.tabs a[data-pending]) .issues { opacity: 0.55; transition: opacity 0.15s 0.15s; }
+.columns:has([data-pending]:not(.title)) .issues { opacity: 0.55; transition: opacity 0.15s 0.15s; }
 .top, .tabs { position: relative; }
 body:has(article) .top:has(.brand[data-pending])::after,
-.tabs:has(a[data-pending])::after {
+.columns:has([data-pending]:not(.title)) .tabs::after {
   position: absolute; right: 0; bottom: -1px; left: 0; height: 2px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent) no-repeat 0 0 / 40% 100%;
   content: ""; animation: reveal 0.15s 0.15s backwards, slide 1.1s 0.15s ease-in-out infinite;

@@ -4,6 +4,7 @@ import { getIssues } from '@issues/shared/data';
 import { pause } from '@issues/shared/delay';
 import { filterHref, type Filter } from '@issues/shared/filter';
 import { day, plural } from '@issues/shared/format';
+import { Pending } from './pending';
 
 const STATES = ['all', 'open', 'closed'] as const;
 
@@ -22,6 +23,7 @@ export async function IssueList({ filter, slow }: { filter: Filter; slow: boolea
             href={filterHref(filter, { state })}
           >
             {`${counts[state]} ${state}`}
+            <Pending />
           </Link>
         ))}
       </nav>
@@ -47,11 +49,17 @@ export async function IssueList({ filter, slow }: { filter: Filter; slow: boolea
       </ul>
       <nav className="pager">
         {filter.page > 1 && (
-          <Link href={filterHref(filter, { page: filter.page - 1 })}>Previous</Link>
+          <Link href={filterHref(filter, { page: filter.page - 1 })}>
+            Previous
+            <Pending />
+          </Link>
         )}
         <span className="meta">{`Page ${filter.page} of ${pages}`}</span>
         {filter.page < pages && (
-          <Link href={filterHref(filter, { page: filter.page + 1 })}>Next</Link>
+          <Link href={filterHref(filter, { page: filter.page + 1 })}>
+            Next
+            <Pending />
+          </Link>
         )}
       </nav>
     </>

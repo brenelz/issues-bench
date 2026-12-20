@@ -1,15 +1,17 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { startTransition } from 'react';
+import { useTransition } from 'react';
 import { filterHref, parseFilter } from '@issues/shared/filter';
 
 export function SearchBox() {
   const router = useRouter();
+  const [pending, startTransition] = useTransition();
   const filter = parseFilter(Object.fromEntries(useSearchParams()));
   return (
     <input
       className="search"
+      data-pending={pending || undefined}
       type="search"
       placeholder="Search titles"
       aria-label="Search titles"
