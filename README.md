@@ -53,6 +53,6 @@ node bench/parity.mjs
 - **Next's caching:** the issue list, labels and issue body are cached for 5 minutes and served stale for up to an hour. Comments are never cached. Next uses `use cache`.
 - `use cache` stores rendered output. `cached()` stores data, so Solid renders the markup again on every request even with it on.
 - Next prerenders the page shell at build time. Solid renders it on every request.
-- Prefetching uses each framework's normal setup. Next fetches route shells for links in view; Solid's `intentPreload` fetches a page when its link is hovered or focused. The benchmark clicks without pausing on the link, so Solid gets almost no head start.
+- **Prefetching:** Next fetches route shells for links in view. Issue links also set `prefetch={true}`, which fetches the issue body, but not the uncached comments. `bench/results/` was measured without it. Solid's `intentPreload` fetches a page when its link is hovered or focused. The benchmark clicks without pausing on the link, so Solid gets almost no head start.
 - In the saved results, every issue page waits 200 ms for comments, so requests per second mostly reflects that wait. Compare server CPU per request instead.
 - `bench/build.mjs` fails if server code reaches a client bundle. Solid's `server-only` marker can't be used here: the production build rejects it even when only inline `"use server"` functions import the module.

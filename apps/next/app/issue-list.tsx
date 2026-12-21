@@ -30,7 +30,7 @@ export async function IssueList({ filter, slow }: { filter: Filter; slow: boolea
       <ul className="issues">
         {issues.map((issue) => (
           <li key={issue.number}>
-            <Link className="title" href={`/issues/${issue.number}`}>
+            <Link className="title" prefetch={true} href={`/issues/${issue.number}`}>
               {issue.title}
             </Link>
             {issue.labels.map((label) => (
