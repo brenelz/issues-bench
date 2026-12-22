@@ -1,6 +1,7 @@
 import { Show } from 'solid-js';
 import '@issues/shared/styles.css';
 import Boundary from './Boundary';
+import BrowserLoading from './BrowserLoading';
 import { Router } from './router';
 import { IssueSkeleton } from './Skeleton';
 import SlowSwitch from './SlowSwitch';
@@ -10,6 +11,7 @@ export default function App() {
     <Router>
       {(props) => (
         <>
+          <BrowserLoading />
           <header class="top">
             <a class="brand" href="/">
               Solid issues
