@@ -43,16 +43,16 @@ node bench/parity.mjs
 
 ## What is held equal
 
-- **Browser reuse:** Next's 5-minute `stale` time is matched by `max-age=300` on Solid's list responses, and on the issue pages in `apps/solid-sc`.
+- **Browser reuse:** Next's 5-minute `stale` time is matched by `max-age=300` on Solid's list and issue responses.
 - **Compression:** the same front server handles both apps, with brotli 4 flushed per chunk for responses and brotli 9 for static files. Throughput is measured without it.
 
 ## What differs
 
 - **The "Slow API" switch in the header** adds 2 seconds to every data fetch. It is stored in a cookie, so it only affects the visitor who turned it on. Next still skips the wait for anything already in its cache.
 - **Server caching is off in both Solid apps**, so they call the API on every page render. To turn it back on, wrap the functions in each `src/server-cache.ts` with `cached()` from `shared/cache.ts`. `bench/results/` was measured with it on, and with API delays of 200 ms for comments and 50 ms for everything else.
-- **Next's caching:** the issue list, labels and issue body are cached for 5 minutes and served stale for up to an hour. Comments are never cached. Next uses `use cache`. In `apps/solid-sc` comments arrive with the issue page, so the browser can reuse them for 5 minutes.
+- **Next's caching:** the issue list, labels and issue body are cached for 5 minutes and served stale for up to an hour. Comments are never cached. Next uses `use cache`. The SPA fetches comments separately and doesn't cache them either. In `apps/solid-sc` they arrive with the issue page, so the browser can reuse them for 5 minutes.
 - `use cache` stores rendered output. `cached()` stores data, so Solid renders the markup again on every request even with it on.
 - Next prerenders the page shell at build time. Solid renders it on every request.
-- **Prefetching:** Next fetches route shells for links in view. Issue links also set `prefetch={true}`, which fetches the issue body, but not the uncached comments. Solid's `intentPreload` fetches a page when its link is hovered or focused. `apps/solid-sc` also uses `viewportPreload` to fetch issues in view, comments included. `bench/results/` was measured without `prefetch={true}` or `viewportPreload`. The benchmark clicks without pausing on the link, so hover preloading gives Solid almost no head start.
+- **Prefetching:** Next fetches route shells for links in view. Issue links also set `prefetch={true}`, which fetches the issue body, but not the uncached comments. Solid's `intentPreload` fetches a page when its link is hovered or focused. Both Solid apps also use `viewportPreload` to fetch issues in view, comments included. The router reuses preloaded data for 5 seconds; after that, only responses with `max-age` avoid a new request. `bench/results/` was measured without `prefetch={true}` or `viewportPreload`. The benchmark clicks without pausing on the link, so hover preloading gives Solid almost no head start.
 - In the saved results, every issue page waits 200 ms for comments, so requests per second mostly reflects that wait. Compare server CPU per request instead.
 - `bench/build.mjs` fails if server code reaches a client bundle. Solid's `server-only` marker can't be used here: the production build rejects it even when only inline `"use server"` functions import the module.

@@ -26,7 +26,7 @@ export default function IssueList(props: { filter: Filter }) {
         <For each={list().issues}>
           {(issue) => (
             <li>
-              <a class="title" href={`${paths.issues(issue.number)}`}>
+              <a class="title" preload="viewport" href={`${paths.issues(issue.number)}`}>
                 {issue.title}
               </a>
               <For each={issue.labels}>
