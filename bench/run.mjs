@@ -171,6 +171,7 @@ async function navigations(browser, throttle, rounds) {
       const { context, page, requests, tally } = await open(browser, name, { throttle });
       await page.goto(origin(name) + '/', { waitUntil: 'load' });
       await page.waitForSelector(click);
+      await page.locator(click).scrollIntoViewIfNeeded();
       await page.waitForLoadState('networkidle');
       await sleep(500);
       requests.clear();

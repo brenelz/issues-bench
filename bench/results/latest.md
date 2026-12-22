@@ -1,110 +1,110 @@
 # Results
 
-2026-12-19T05:10:05.337Z, Node v24.21.0, Apple M2, 15 interleaved rounds. Times are medians with the middle half of runs in brackets. Sizes are brotli bytes over the wire.
+2026-12-22T00:39:23.078Z, Node v24.21.0, Apple M2, 7 interleaved rounds. Times are medians with the middle half of runs in brackets. Sizes are brotli bytes over the wire.
 
 ## Transferred per page load
 
 | | Metric | Next | Solid SC | Solid SPA |
 | --- | --- | ---: | ---: | ---: |
-| / | JS | 133.7 KB | 52.7 KB | 43.4 KB |
-| / | HTML document | 6.5 KB | 4.9 KB | 4.9 KB |
-| / | CSS | 1.8 KB | 1.8 KB | 1.8 KB |
-| / | Prefetched data | 3.7 KB | 0.0 KB | 0.0 KB |
-| / | Total | 145.7 KB | 59.4 KB | 50.1 KB |
-| / | Requests | 15 | 6 | 8 |
-| /issues/5280 | JS | 133.7 KB | 55.9 KB | 42.7 KB |
-| /issues/5280 | HTML document | 7.0 KB | 5.8 KB | 5.9 KB |
-| /issues/5280 | CSS | 1.8 KB | 1.8 KB | 1.8 KB |
-| /issues/5280 | Prefetched data | 2.1 KB | 0.0 KB | 0.0 KB |
-| /issues/5280 | Total | 144.7 KB | 63.4 KB | 50.4 KB |
+| / | JS | 134.0 KB | 68.0 KB | 45.9 KB |
+| / | HTML document | 7.2 KB | 6.1 KB | 6.0 KB |
+| / | CSS | 2.6 KB | 2.5 KB | 2.5 KB |
+| / | Prefetched data | 33.7 KB | 17.7 KB | 17.6 KB |
+| / | Total | 177.5 KB | 94.3 KB | 72.0 KB |
+| / | Requests | 24 | 14 | 23 |
+| /issues/5280 | JS | 134.0 KB | 67.2 KB | 44.2 KB |
+| /issues/5280 | HTML document | 7.6 KB | 6.2 KB | 6.3 KB |
+| /issues/5280 | CSS | 2.6 KB | 2.5 KB | 2.5 KB |
+| /issues/5280 | Prefetched data | 1.8 KB | 0.0 KB | 0.0 KB |
+| /issues/5280 | Total | 145.9 KB | 75.8 KB | 53.0 KB |
 | /issues/5280 | Requests | 12 | 6 | 8 |
 
 ## Server response
 
 | | Metric | Next | Solid SC | Solid SPA |
 | --- | --- | ---: | ---: | ---: |
-| list cold | First byte | 4.9 ms (4.2–5.3) | 4.4 ms (3.9–5.2) | 3.5 ms (2.9–5.1) |
-| list cold | Main content | 71 ms (68–73) | 60 ms (59–61) | 60 ms (59–61) |
-| list cold | Last byte | 79 ms (75–81) | 60 ms (59–61) | 60 ms (59–61) |
-| list cold | HTML, uncompressed | 47.1 KB | 16.3 KB | 20.3 KB |
-| list warm | First byte | 1.0 ms (0.9–1.4) | 1.9 ms (1.6–2.4) | 1.5 ms (1.3–1.7) |
-| list warm | Main content | 4.7 ms (4.4–5.2) | 1.9 ms (1.6–2.4) | 1.5 ms (1.3–1.7) |
-| list warm | Last byte | 7.5 ms (6.7–8.4) | 1.9 ms (1.7–2.5) | 1.5 ms (1.4–1.8) |
-| list warm | HTML, uncompressed | 47.0 KB | 14.3 KB | 18.4 KB |
-| issue cold | First byte | 6.1 ms (5.4–6.5) | 5.4 ms (4.4–5.8) | 5.2 ms (4.7–5.6) |
-| issue cold | Main content | 70 ms (69–72) | 64 ms (63–66) | 64 ms (63–65) |
-| issue cold | Comments | 216 ms (215–217) | 209 ms (208–210) | 210 ms (209–211) |
-| issue cold | Last byte | 225 ms (222–226) | 210 ms (209–210) | 210 ms (209–211) |
-| issue cold | HTML, uncompressed | 28.6 KB | 10.9 KB | 13.9 KB |
-| issue warm | First byte | 6.2 ms (5.5–6.5) | 6.9 ms (6.2–7.2) | 5.7 ms (5.2–6.2) |
-| issue warm | Main content | 14 ms (12–15) | 6.9 ms (6.2–7.2) | 5.7 ms (5.3–6.2) |
-| issue warm | Comments | 216 ms (215–218) | 211 ms (210–212) | 210 ms (209–211) |
-| issue warm | Last byte | 225 ms (223–226) | 211 ms (210–212) | 210 ms (209–211) |
-| issue warm | HTML, uncompressed | 28.3 KB | 10.7 KB | 13.7 KB |
+| list cold | First byte | 1.0 ms (1.0–1.1) | 1.3 ms (1.2–1.5) | 1.1 ms (1.0–1.2) |
+| list cold | Main content | 5.2 ms (5.1–5.7) | 2.0 ms (1.9–2.3) | 1.6 ms (1.6–1.8) |
+| list cold | Last byte | 9.2 ms (8.9–9.7) | 2.1 ms (1.9–2.3) | 1.7 ms (1.7–1.9) |
+| list cold | HTML, uncompressed | 62.9 KB | 21.9 KB | 25.9 KB |
+| list warm | First byte | 0.9 ms (0.9–1.1) | 1.2 ms (1.1–1.4) | 1.1 ms (1.0–1.2) |
+| list warm | Main content | 4.4 ms (4.2–4.4) | 1.9 ms (1.8–2.1) | 1.6 ms (1.5–1.7) |
+| list warm | Last byte | 6.8 ms (6.6–7.2) | 1.9 ms (1.8–2.2) | 1.7 ms (1.6–1.8) |
+| list warm | HTML, uncompressed | 62.8 KB | 21.9 KB | 25.9 KB |
+| issue cold | First byte | 1.1 ms (1.0–1.2) | 1.1 ms (1.0–1.2) | 1.0 ms (0.9–1.2) |
+| issue cold | Main content | 4.9 ms (4.7–5.4) | 2.5 ms (2.2–2.9) | 2.2 ms (2.0–2.6) |
+| issue cold | Comments | 4.7 ms (4.6–5.2) | 2.6 ms (2.2–2.9) | 2.3 ms (2.0–2.7) |
+| issue cold | Last byte | 8.5 ms (8.2–9.0) | 2.6 ms (2.2–2.9) | 2.3 ms (2.1–2.7) |
+| issue cold | HTML, uncompressed | 40.0 KB | 14.2 KB | 17.5 KB |
+| issue warm | First byte | 1.0 ms (1.0–1.2) | 1.1 ms (1.0–1.1) | 1.0 ms (0.9–1.0) |
+| issue warm | Main content | 4.0 ms (3.8–4.2) | 2.5 ms (2.1–2.7) | 2.1 ms (1.8–2.4) |
+| issue warm | Comments | 4.2 ms (4.0–4.3) | 2.5 ms (2.1–2.7) | 2.2 ms (1.8–2.5) |
+| issue warm | Last byte | 7.7 ms (7.4–8.0) | 2.5 ms (2.1–2.7) | 2.2 ms (1.9–2.5) |
+| issue warm | HTML, uncompressed | 39.7 KB | 14.2 KB | 17.5 KB |
 
 ## Throughput, warm, 50 connections, uncompressed
 
 | | Metric | Next | Solid SC | Solid SPA |
 | --- | --- | ---: | ---: | ---: |
-| list, 25 rows | Server CPU per request | 3.51 ms | 0.61 ms | 0.61 ms |
-| list, 25 rows | Requests per second | 420 | 2,355 | 2,454 |
-| list, 25 rows | Median latency | 115 ms (113–123) | 20 ms (20–22) | 20 ms (20–21) |
-| list, 25 rows | 99th percentile latency | 360 ms (343–422) | 34 ms (34–38) | 42 ms (42–45) |
-| list, 500 rows | Server CPU per request | 28.61 ms | 3.11 ms | 4.67 ms |
-| list, 500 rows | Requests per second | 47 | 421 | 263 |
-| list, 500 rows | Median latency | 663 ms (628–724) | 108 ms (108–108) | 161 ms (159–183) |
-| list, 500 rows | 99th percentile latency | 4248 ms (4216–4480) | 605 ms (550–618) | 1522 ms (1087–1526) |
-| issue | Server CPU per request | 3.79 ms | 2.15 ms | 2.06 ms |
-| issue | Requests per second | 225 | 181 | 180 |
-| issue | Median latency | 212 ms (211–212) | 277 ms (274–278) | 278 ms (277–278) |
-| issue | 99th percentile latency | 317 ms (308–347) | 287 ms (283–289) | 285 ms (284–285) |
+| list, 25 rows | Server CPU per request | 4.12 ms | 1.05 ms | 0.90 ms |
+| list, 25 rows | Requests per second | 361 | 1,484 | 1,703 |
+| list, 25 rows | Median latency | 135 ms (130–139) | 34 ms (33–35) | 29 ms (29–30) |
+| list, 25 rows | 99th percentile latency | 419 ms (205–429) | 49 ms (46–50) | 41 ms (40–42) |
+| list, 500 rows | Server CPU per request | 29.51 ms | 3.65 ms | 6.02 ms |
+| list, 500 rows | Requests per second | 45 | 357 | 227 |
+| list, 500 rows | Median latency | 788 ms (661–814) | 134 ms (133–137) | 213 ms (213–215) |
+| list, 500 rows | 99th percentile latency | 4328 ms (4179–4412) | 336 ms (305–378) | 952 ms (886–987) |
+| issue | Server CPU per request | 3.73 ms | 2.01 ms | 1.79 ms |
+| issue | Requests per second | 379 | 613 | 665 |
+| issue | Median latency | 129 ms (127–138) | 80 ms (80–83) | 73 ms (73–73) |
+| issue | 99th percentile latency | 299 ms (269–362) | 98 ms (98–107) | 96 ms (91–106) |
 
 ## Page load, no throttling
 
 | | Metric | Next | Solid SC | Solid SPA |
 | --- | --- | ---: | ---: | ---: |
-| / | First contentful paint | 20 ms (20–24) | 32 ms (28–32) | 28 ms (28–32) |
-| / | Largest contentful paint | 352 ms (344–352) | 32 ms (28–32) | 28 ms (28–32) |
-| / | Script time | 17 ms (16–17) | 6.1 ms (6.0–6.2) | 5.6 ms (5.6–5.7) |
-| /issues/5280 | First contentful paint | 20 ms (20–20) | 28 ms (28–32) | 28 ms (28–32) |
-| /issues/5280 | Largest contentful paint | 348 ms (348–348) | 28 ms (28–32) | 28 ms (28–32) |
-| /issues/5280 | Script time | 11 ms (11–11) | 9.6 ms (9.4–9.7) | 8.4 ms (8.3–8.4) |
+| / | First contentful paint | 24 ms (24–32) | 24 ms (24–24) | 24 ms (24–24) |
+| / | Largest contentful paint | 352 ms (352–356) | 40 ms (40–44) | 44 ms (40–48) |
+| / | Script time | 18 ms (18–19) | 12 ms (12–12) | 11 ms (11–11) |
+| /issues/5280 | First contentful paint | 24 ms (20–24) | 20 ms (20–20) | 20 ms (20–24) |
+| /issues/5280 | Largest contentful paint | 360 ms (360–364) | 48 ms (44–48) | 44 ms (40–44) |
+| /issues/5280 | Script time | 13 ms (12–13) | 11 ms (11–11) | 9.5 ms (9.4–9.5) |
 
 ## Page load, slow 4G and 4x CPU slowdown
 
 | | Metric | Next | Solid SC | Solid SPA |
 | --- | --- | ---: | ---: | ---: |
-| / | First contentful paint | 396 ms (392–400) | 416 ms (408–416) | 420 ms (416–428) |
-| / | Largest contentful paint | 700 ms (676–708) | 416 ms (408–416) | 420 ms (416–428) |
-| / | Script time | 50 ms (49–51) | 24 ms (24–25) | 22 ms (22–23) |
-| /issues/5280 | First contentful paint | 396 ms (388–396) | 420 ms (412–420) | 420 ms (416–428) |
-| /issues/5280 | Largest contentful paint | 712 ms (440–720) | 420 ms (412–420) | 420 ms (416–428) |
-| /issues/5280 | Script time | 45 ms (42–46) | 35 ms (34–36) | 33 ms (31–34) |
+| / | First contentful paint | 404 ms (396–404) | 404 ms (396–404) | 400 ms (396–412) |
+| / | Largest contentful paint | 716 ms (716–724) | 428 ms (420–428) | 436 ms (420–436) |
+| / | Script time | 57 ms (56–57) | 43 ms (43–44) | 37 ms (36–38) |
+| /issues/5280 | First contentful paint | 392 ms (368–396) | 388 ms (384–392) | 396 ms (392–400) |
+| /issues/5280 | Largest contentful paint | 708 ms (700–724) | 432 ms (424–432) | 432 ms (432–440) |
+| /issues/5280 | Script time | 44 ms (44–46) | 42 ms (40–44) | 36 ms (35–36) |
 
 ## Client navigation, no throttling
 
 | | Metric | Next | Solid SC | Solid SPA |
 | --- | --- | ---: | ---: | ---: |
-| list to issue | Click to content | 57 ms (54–64) | 50 ms (48–53) | 52 ms (50–54) |
-| list to issue | Click to comments | 353 ms (347–362) | 230 ms (230–232) | 231 ms (231–234) |
-| list to issue | JS | 0.0 KB | 4.0 KB | 1.0 KB |
-| list to issue | Data | 4.2 KB | 2.3 KB | 3.6 KB |
-| list to issue | Requests | 1 | 2 | 3 |
-| filter to open | Click to content | 45 ms (43–47) | 33 ms (31–34) | 33 ms (32–34) |
-| filter to open | JS | 0.0 KB | 4.0 KB | 0.0 KB |
-| filter to open | Data | 3.4 KB | 3.2 KB | 2.3 KB |
-| filter to open | Requests | 1 | 3 | 1 |
+| list to issue | Click to content | 46 ms (46–49) | 48 ms (46–49) | 45 ms (44–47) |
+| list to issue | Click to comments | 60 ms (49–62) | 48 ms (46–49) | 45 ms (44–47) |
+| list to issue | JS | 0.0 KB | 0.0 KB | 0.0 KB |
+| list to issue | Data | 5.0 KB | 0.0 KB | 0.0 KB |
+| list to issue | Requests | 1 | 0 | 0 |
+| filter to open | Click to content | 48 ms (46–50) | 47 ms (47–48) | 30 ms (30–32) |
+| filter to open | JS | 0.0 KB | 0.0 KB | 0.0 KB |
+| filter to open | Data | 13.2 KB | 10.5 KB | 9.6 KB |
+| filter to open | Requests | 4 | 4 | 5 |
 
 ## Client navigation, slow 4G and 4x CPU slowdown
 
 | | Metric | Next | Solid SC | Solid SPA |
 | --- | --- | ---: | ---: | ---: |
-| list to issue | Click to content | 349 ms (348–352) | 225 ms (224–227) | 214 ms (213–218) |
-| list to issue | Click to comments | 349 ms (348–353) | 234 ms (232–236) | 232 ms (230–235) |
-| list to issue | JS | 0.0 KB | 4.0 KB | 1.0 KB |
-| list to issue | Data | 3.8 KB | 2.3 KB | 3.6 KB |
-| list to issue | Requests | 1 | 2 | 3 |
-| filter to open | Click to content | 222 ms (219–225) | 215 ms (215–218) | 191 ms (186–198) |
-| filter to open | JS | 0.0 KB | 4.0 KB | 0.0 KB |
-| filter to open | Data | 2.2 KB | 3.2 KB | 2.3 KB |
-| filter to open | Requests | 1 | 3 | 1 |
+| list to issue | Click to content | 68 ms (65–70) | 60 ms (59–62) | 57 ms (56–57) |
+| list to issue | Click to comments | 203 ms (200–205) | 60 ms (59–62) | 57 ms (56–57) |
+| list to issue | JS | 0.0 KB | 0.0 KB | 0.0 KB |
+| list to issue | Data | 3.2 KB | 0.0 KB | 0.0 KB |
+| list to issue | Requests | 1 | 0 | 0 |
+| filter to open | Click to content | 207 ms (205–216) | 196 ms (188–198) | 190 ms (184–192) |
+| filter to open | JS | 0.0 KB | 0.0 KB | 0.0 KB |
+| filter to open | Data | 8.4 KB | 10.5 KB | 9.6 KB |
+| filter to open | Requests | 4 | 4 | 5 |
