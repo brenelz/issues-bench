@@ -1,10 +1,11 @@
 import { createMemo, For, Loading, Show } from 'solid-js';
+import { respond } from '@solidjs/web';
 import type { ServerRouteArgs } from '@solidjs/router';
 import { defineFileRoute } from '@solidjs/router/fs';
 import { parseIssueNumber } from '@issues/shared/filter';
 import { day, plural } from '@issues/shared/format';
 import type { Comment } from '@issues/shared/data';
-import { getComments, getIssue } from '../../server-cache';
+import { cacheable, getComments, getIssue } from '../../server-cache';
 import { CommentsSkeleton } from '../../Skeleton';
 
 export const route = defineFileRoute('/issues/:number', {
@@ -18,25 +19,28 @@ export default async function Issue({ params }: ServerRouteArgs<typeof route>) {
   const comments = getComments(number);
   comments.catch(() => {});
   const issue = await getIssue(number);
-  return () => (
-    <>
-      <Show when={issue} fallback={<h1>No such issue</h1>}>
-        {(issue) => (
-          <article>
-            <h1>{issue().title}</h1>
-            <p class="meta">
-              <span class={`state ${issue().state}`}>{issue().state}</span>
-              <span>{`#${issue().number} by ${issue().author} on ${day(issue().createdAt)} · `}</span>
-              <a href={issue().url}>View on GitHub</a>
-            </p>
-            <div class="prose" innerHTML={issue().html} />
-          </article>
-        )}
-      </Show>
-      <Loading fallback={<CommentsSkeleton />}>
-        <Comments source={comments} />
-      </Loading>
-    </>
+  return respond(
+    () => (
+      <>
+        <Show when={issue} fallback={<h1>No such issue</h1>}>
+          {(issue) => (
+            <article>
+              <h1>{issue().title}</h1>
+              <p class="meta">
+                <span class={`state ${issue().state}`}>{issue().state}</span>
+                <span>{`#${issue().number} by ${issue().author} on ${day(issue().createdAt)} · `}</span>
+                <a href={issue().url}>View on GitHub</a>
+              </p>
+              <div class="prose" innerHTML={issue().html} />
+            </article>
+          )}
+        </Show>
+        <Loading fallback={<CommentsSkeleton />}>
+          <Comments source={comments} />
+        </Loading>
+      </>
+    ),
+    cacheable,
   );
 }
 

@@ -31,7 +31,7 @@ export const issueList = query(async (input: Filter) => {
           <For each={issues}>
             {(issue) => (
               <li $key={issue.number}>
-                <a class="title" href={`${paths.issues(issue.number)}`}>
+                <a class="title" preload="viewport" href={`${paths.issues(issue.number)}`}>
                   {issue.title}
                 </a>
                 <For each={issue.labels}>
